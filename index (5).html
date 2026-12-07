@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next Stop: Transportation Systems</title>
+<meta name="claude:search" content="Interactive self-checking 7th grade worksheet on transportation systems and vehicle subsystems. Students ride a subway-map style line of stops: sorting terminals, travel lanes and controls, tearing down a car, sailboat and small airplane into structural, propulsion, guidance, suspension and control subsystems, diagnosing breakdowns, and writing a ride review. Answers save on the device and can be copied, downloaded or printed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+/* VOICE: upbeat, clear, middle-school friendly
+   IDEA: a transit line map; each part of the worksheet is a station
+   PICTURE: the route line running down the page, subsystem "line colors"
+   COLOUR and TYPE: white ground, ink, plum line + five subsystem route colors; Overpass (highway-sign lettering)
+   LAYOUT: one column of stations on a vertical line, sticky ticket bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f2,#14131a);--card:light-dark(#fff,#1f1d28);--ink:light-dark(#17151f,#efedf5);--muted:light-dark(#5d5a6b,#aaa6bb);--line:light-dark(#dedbe6,#363345);
+--plum:light-dark(#a3165a,#ef6aa6);--plum-soft:light-dark(#fbe6ef,#3a1f2c);
+--ok:light-dark(#18794e,#4fd08f);--ok-soft:light-dark(#e1f4ea,#173326);--no:light-dark(#c4302b,#f2786f);--no-soft:light-dark(#fbe4e2,#3b1f1e);
+--st:light-dark(#56607a,#9aa6c4);--pr:light-dark(#d9480f,#ff8a4c);--gu:light-dark(#1c64d6,#6ea2ff);--su:light-dark(#7b3fc4,#b88cf5);--co:light-dark(#0b8a8a,#3fd3cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.08;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--plum);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 30px}
+.hero-in{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,52px)}
+.hero p{margin:12px 0 0;font-size:18px;opacity:.95;max-width:46ch}
+.std{margin-top:14px;font-size:14px;background:rgba(0,0,0,.18);border-radius:10px;padding:10px 12px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.hero-in{grid-template-columns:1fr}.hero svg{max-width:360px}}
+</style>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Next Stop: Transportation Systems</h1>
+      <p>Ride the line through 7 stations. Every station checks your answers right away, so you know where you stand.</p>
+      <div class="std"><b>7.MS-ETS3-3(MA)</b> · How transportation systems move people and goods, and the 5 subsystems of a vehicle.</div>
+    </div>
+    <svg viewBox="0 0 360 200" role="img" aria-label="A transit map with five colored lines, one per subsystem, meeting at a central station">
+      <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 40 H130 L180 100" stroke="#c9d1e6"/>
+        <path d="M10 160 H120 L180 100" stroke="#ffb38a"/>
+        <path d="M180 100 L240 40 H350" stroke="#a9c8ff"/>
+        <path d="M180 100 L240 160 H350" stroke="#d9c2fb"/>
+        <path d="M180 100 V190" stroke="#8fe6e3"/>
+      </g>
+      <g fill="#fff" stroke="#17151f" stroke-width="3">
+        <circle cx="70" cy="40" r="8"/><circle cx="60" cy="160" r="8"/><circle cx="295" cy="40" r="8"/><circle cx="295" cy="160" r="8"/>
+        <circle cx="180" cy="100" r="20"/>
+      </g>
+      <g font-family="Overpass,sans-serif" font-weight="800" font-size="13" fill="#fff">
+        <text x="40" y="26">Structural</text><text x="30" y="186">Propulsion</text><text x="268" y="26">Guidance</text><text x="262" y="186">Suspension</text>
+      </g>
+      <text x="196" y="190" font-family="Overpass,sans-serif" font-weight="800" font-size="13" fill="#fff">Control</text>
+      <text x="180" y="105" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="900" font-size="13" fill="#17151f">YOU</text>
+    </svg>
+  </div>
+</header>
+
+<style>
+.ticket{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:10px max(5vw,16px)}
+.ticket-in{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.ticket b{font-variant-numeric:tabular-nums}
+.track{flex:1 1 140px;height:10px;border-radius:99px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--plum);transition:width .3s}
+.saved{font-size:13px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--bg) 18%,transparent);white-space:nowrap}
+.saved.warn{background:#ffd34d;color:#17151f;font-weight:700;white-space:normal}
+</style>
+<div class="ticket" role="status" aria-live="polite">
+  <div class="ticket-in">
+    <span>Checked: <b id="tDone">0</b>/<b id="tTotal">0</b></span>
+    <div class="track" aria-hidden="true"><i id="tFill"></i></div>
+    <span>Correct: <b id="tRight">0</b></span>
+    <span class="saved" id="saveChip">Saving…</span>
+  </div>
+</div>
+
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,16px) 70px}
+.rider{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.rider label{font-weight:700;font-size:15px;display:grid;gap:4px}
+.rider input{font-size:17px;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+.rider p{grid-column:1/-1;margin:0;color:var(--muted);font-size:15px}
+@media(max-width:520px){.rider{grid-template-columns:1fr}}
+.line{position:relative;margin-top:10px;padding-left:46px}
+.line::before{content:"";position:absolute;left:15px;top:30px;bottom:30px;width:8px;border-radius:8px;background:var(--plum)}
+.stn{position:relative;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.stn::before{content:attr(data-n);position:absolute;left:-46px;top:16px;width:38px;height:38px;border-radius:50%;background:var(--card);border:5px solid var(--plum);display:grid;place-items:center;font-weight:900;font-size:16px;color:var(--ink)}
+.stn.done::before{content:"✓";background:var(--plum);color:#fff}
+.stn h2{font-size:clamp(24px,4vw,30px)}
+.stn .sub{margin:4px 0 0;color:var(--muted)}
+.dir{background:var(--plum-soft);border-radius:10px;padding:10px 14px}
+.dir b{color:var(--plum)}
+@media(max-width:520px){.line{padding-left:0}.line::before{display:none}.stn::before{position:static;margin-bottom:-4px}}
+.q{display:grid;gap:8px}
+.q+.q{border-top:1px dashed var(--line);padding-top:14px}
+.ask{font-weight:700}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft);font-weight:700}
+.opt.wrong{border-color:var(--no);background:var(--no-soft);text-decoration:line-through}
+.fb{border-radius:10px;padding:9px 13px;font-size:15px}
+.fb.good{background:var(--ok-soft)}.fb.bad{background:var(--no-soft)}
+.fb b{margin-right:4px}.fb.good b{color:var(--ok)}.fb.bad b{color:var(--no)}
+</style>
+<main class="wrap">
+  <div class="rider">
+    <label>First name and last initial<input id="stuName" autocomplete="off" placeholder="Example: Maya R."></label>
+    <label>Class period<input id="stuPeriod" autocomplete="off" placeholder="Example: 3"></label>
+    <p>Heads up: you get <b>one try</b> on each checked question, so read every choice before you tap. Your work saves on this computer as you go.</p>
+  </div>
+
+  <div class="line">
+    <section class="stn" data-n="1" id="s1">
+      <div><h2>Boarding: the big picture</h2><p class="sub">Every bus, truck, plane, and boat has the same main job.</p></div>
+      <div id="q-board"></div>
+    </section>
+
+<style>
+.bins{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.bins span{border:2px solid var(--line);border-radius:99px;padding:3px 12px;background:var(--bg)}
+.chip-q{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.chip-q .ask{font-size:18px}
+.chip-q .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
+.chip-q .opt{font-size:15px;text-align:center;padding:8px}
+.chip-q .fb{grid-column:1/-1}
+@media(max-width:560px){.chip-q{grid-template-columns:1fr}}
+</style>
+    <section class="stn" data-n="2" id="s2">
+      <div><h2>It takes more than a vehicle</h2><p class="sub">A bus can't do its job alone. It needs places to stop, a path to travel, and ways to stay coordinated.</p></div>
+      <div class="dir"><b>Directions:</b> Sort each item into the part of the transportation system it belongs to.</div>
+      <div class="bins"><span><b>Vehicle</b>: carries the people or goods</span><span><b>Terminal</b>: where trips start, stop, load, unload</span><span><b>Travel lane</b>: the path</span><span><b>Comms/controls</b>: keeps everyone coordinated and safe</span></div>
+      <div id="q-sort"></div>
+    </section>
+
+    <section class="stn" data-n="3" id="s3">
+      <div><h2>Designed on purpose</h2><p class="sub">A vehicle's shape is a choice. Engineers shape it to maximize what matters most for its job.</p></div>
+      <div id="q-design"></div>
+    </section>
+
+<style>
+.legend{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.leg{border-left:8px solid var(--c);background:var(--bg);border-radius:10px;padding:9px 12px;font-size:15px}
+.leg b{display:block;color:var(--c);font-size:17px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 16px;font-weight:800;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab small{font-weight:600;opacity:.75}
+.c-st{--c:var(--st)}.c-pr{--c:var(--pr)}.c-gu{--c:var(--gu)}.c-su{--c:var(--su)}.c-co{--c:var(--co)}
+.sub-q .opt{border-left:6px solid var(--c)}
+</style>
+    <section class="stn" data-n="4" id="s4">
+      <div><h2>Vehicle teardown</h2><p class="sub">Every vehicle is a system made of 5 subsystems. Take apart a car, a sailboat, and a small airplane.</p></div>
+      <div class="legend">
+        <div class="leg c-st"><b>Structural</b>The frame or body. Gives support and protection.</div>
+        <div class="leg c-pr"><b>Propulsion</b>Makes the vehicle move forward.</div>
+        <div class="leg c-gu"><b>Guidance</b>Decides where to go: direction and route.</div>
+        <div class="leg c-su"><b>Suspension</b>Smooth, stable ride. The vehicle's connection to its environment (road, water, air).</div>
+        <div class="leg c-co"><b>Control</b>Makes the moves happen: steer, speed up, slow down, stop.</div>
+      </div>
+      <div class="dir"><b>Directions:</b> Open each vehicle. Tap the subsystem each part belongs to.</div>
+      <div class="tabs" role="tablist" id="vtabs"></div>
+      <div id="q-tear"></div>
+    </section>
+
+<style>
+.gc .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gc .opt{text-align:center;font-weight:800}
+.rule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rule div{border-radius:12px;padding:12px;background:var(--bg);border-top:6px solid var(--c);font-size:15px}
+.rule b{display:block;font-size:18px;color:var(--c)}
+</style>
+    <section class="stn" data-n="5" id="s5">
+      <div><h2>Showdown: guidance vs. control</h2><p class="sub">These two get mixed up the most. Here's the trick:</p></div>
+      <div class="rule"><div class="c-gu"><b>Guidance = the brain</b>Figures out <i>where</i> to go.</div><div class="c-co"><b>Control = the hands and feet</b>Actually <i>makes</i> the move.</div></div>
+      <div id="q-gc"></div>
+    </section>
+
+    <section class="stn" data-n="6" id="s6">
+      <div><h2>Breakdown!</h2><p class="sub">Something went wrong. You're the mechanic. Which subsystem failed?</p></div>
+      <div id="q-fail"></div>
+    </section>
+
+<style>
+.review{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:700px){.review{grid-template-columns:1fr}}
+.fields{display:grid;gap:12px}
+.field{display:grid;gap:4px}
+.field label{font-weight:700;font-size:15px}
+.field label small{display:block;font-weight:400;color:var(--muted)}
+.field input,.field textarea,.field select{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px;width:100%}
+.field textarea{min-height:76px;resize:vertical}
+.grp{font-weight:900;font-size:18px;margin-top:6px}
+.post{position:sticky;top:64px;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.post-top{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.ava{width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--st),var(--pr),var(--gu),var(--su),var(--co),var(--st))}
+.post-top b{display:block;font-size:15px}.post-top small{color:var(--muted);font-size:13px}
+.post-pic{background:var(--plum);color:#fff;padding:22px 16px;font-weight:900;font-size:clamp(22px,4vw,30px);line-height:1.1;text-align:center}
+.post-body{padding:12px 14px;font-size:15px;display:grid;gap:6px}
+.post-body p{margin:0;overflow-wrap:anywhere}
+.post-body .tag{color:var(--gu);font-weight:700}
+.post-body .empty{color:var(--muted)}
+</style>
+    <section class="stn" data-n="7" id="s7">
+      <div><h2>Ride review</h2><p class="sub">You're a vehicle reviewer with a big following. Post a review that breaks down a vehicle and the system it travels in. Your post builds itself as you type.</p></div>
+      <div class="review">
+        <div class="fields">
+          <div class="field"><label for="w_veh">Pick your vehicle</label>
+            <select id="w_veh" data-w><option value="">Choose one…</option><option>Car</option><option>Sailboat</option><option>Small airplane</option><option>Bicycle</option><option>Train</option><option>City bus</option><option>Semi truck</option><option>Cargo ship</option><option>Helicopter</option><option>Rocket</option></select></div>
+          <div class="field"><label for="w_use">What is it used for? Land, water, air, or space?</label><input id="w_use" data-w placeholder="It carries… and travels on…"></div>
+          <div class="grp">The 5 subsystems <small style="font-weight:400;color:var(--muted)">(name a part and what it does)</small></div>
+          <div class="field c-st"><label for="w_st" style="color:var(--c)">Structural</label><input id="w_st" data-w placeholder="The ___ holds it together and…"></div>
+          <div class="field c-pr"><label for="w_pr" style="color:var(--c)">Propulsion</label><input id="w_pr" data-w placeholder="The ___ makes it move by…"></div>
+          <div class="field c-gu"><label for="w_gu" style="color:var(--c)">Guidance</label><input id="w_gu" data-w placeholder="The ___ figures out where to go by…"></div>
+          <div class="field c-su"><label for="w_su" style="color:var(--c)">Suspension</label><input id="w_su" data-w placeholder="The ___ keeps the ride smooth by…"></div>
+          <div class="field c-co"><label for="w_co" style="color:var(--c)">Control</label><input id="w_co" data-w placeholder="The ___ lets the driver/pilot…"></div>
+          <div class="grp">The system around it</div>
+          <div class="field"><label for="w_term">Terminal<small>Where does this vehicle start, stop, load, or unload?</small></label><input id="w_term" data-w placeholder="Example: a marina, an airport…"></div>
+          <div class="field"><label for="w_lane">Travel lane<small>What path does it travel on?</small></label><input id="w_lane" data-w placeholder="Example: highways, flight paths…"></div>
+          <div class="field"><label for="w_comm">Communications/controls<small>What keeps it coordinated and safe?</small></label><input id="w_comm" data-w placeholder="Example: traffic lights, radio, GPS…"></div>
+          <div class="grp">Think deeper</div>
+          <div class="field"><label for="w_worst">Which subsystem would be the worst to lose on your vehicle? Explain what would happen.</label><textarea id="w_worst" data-w placeholder="The worst one to lose would be ___ because…"></textarea></div>
+          <div class="field"><label for="w_big">Big question: Why is a transportation system more than just a vehicle?</label><textarea id="w_big" data-w placeholder="A transportation system is more than a vehicle because…"></textarea></div>
+        </div>
+        <div class="post" aria-label="Preview of your review post">
+          <div class="post-top"><div class="ava" aria-hidden="true"></div><div><b id="pHandle">@ride_reviews</b><small>Ride Review · just now</small></div></div>
+          <div class="post-pic" id="pTitle">Pick a vehicle to start your review</div>
+          <div class="post-body" id="pBody"><p class="empty">Your subsystem breakdown will show up here as you type.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<style>
+.results{margin-top:34px;background:var(--ink);color:var(--bg);border-radius:18px;padding:22px;display:grid;gap:14px}
+.results h2{font-size:30px}
+.big{font-size:clamp(40px,8vw,60px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.tally{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));font-size:15px}
+.tally div{background:color-mix(in srgb,var(--bg) 12%,transparent);border-radius:10px;padding:8px 12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;min-height:46px;background:var(--plum);color:#fff}
+.btn.ghost{background:transparent;color:var(--bg);border:2px solid color-mix(in srgb,var(--bg) 50%,transparent)}
+.status{font-weight:700}
+.results textarea{width:100%;min-height:200px;border-radius:10px;padding:10px;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);border:0}
+.confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#ffd34d;color:#17151f;border-radius:12px;padding:12px}
+.confirm .btn.ghost{color:#17151f;border-color:#17151f}
+.how{font-size:15px;opacity:.9;margin:0}
+@media print{.ticket,.acts,.confirm,.results textarea,.hero svg{display:none!important}body{background:#fff}.stn,.post{break-inside:avoid}.post{position:static}}
+</style>
+  <section class="results" id="results">
+    <h2 id="rTitle">End of the line: your results</h2>
+    <div class="big"><span id="rScore">0</span> / <span id="rTotal">0</span></div>
+    <div class="tally" id="tally"></div>
+    <p class="how">Finished? Press <b>Copy my answers</b> and paste into the assignment in Google Classroom. If copy doesn't work, use <b>Download</b> and attach the file, or <b>Print / Save as PDF</b>.</p>
+    <div class="acts">
+      <button class="btn" id="copyBtn" type="button">Copy my answers</button>
+      <button class="btn ghost" id="dlBtn" type="button">Download (.txt)</button>
+      <button class="btn ghost" id="printBtn" type="button">Print / Save as PDF</button>
+      <button class="btn ghost" id="resetBtn" type="button">Start over</button>
+      <span class="status" id="status" aria-live="polite"></span>
+    </div>
+    <div class="confirm" id="confirm" hidden>
+      <span>This erases every answer on this computer. Are you sure?</span>
+      <button class="btn" id="yesReset" type="button">Yes, erase</button>
+      <button class="btn ghost" id="noReset" type="button">Keep my work</button>
+    </div>
+    <textarea id="copyBox" readonly hidden aria-label="Your answers as text. Select all and copy."></textarea>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "nextstop-transport-v1";
+const SUBS = [["st","Structural"],["pr","Propulsion"],["gu","Guidance"],["su","Suspension"],["co","Control"]];
+const BINS = ["Vehicle","Terminal","Travel lane","Comms/controls"];
+
+/* ---------- questions ---------- */
+const Q = [];
+const add = (box, sec, q) => Q.push(Object.assign({box, sec}, q));
+
+add("q-board","1",{id:"b1",ask:"What is the main job of every transportation system?",
+  o:["Move people and goods from one place to another","Make vehicles go as fast as possible","Use up fuel and energy","Build roads and bridges"],a:0,
+  why:"Cars, buses, trucks, planes, and boats all exist to move people and goods."});
+add("q-board","1",{id:"b2",ask:"A brand-new bus sits in a field. There are no roads, no bus stops, and no traffic signals. Can it do its job?",
+  o:["No. A vehicle needs terminals, travel lanes, and controls to work as a system","Yes. The bus is the whole transportation system","Yes, as long as it has a full tank of gas","No, because buses only work in cities"],a:0,
+  why:"The vehicle is just one part. A transportation system also needs terminals, travel lanes, and communications/controls."});
+
+[["Airport",1],["Railroad tracks",2],["Air traffic control",3],["Bus stop",1],["Cargo ship",0],["Shipping lane",2],
+ ["GPS satellites",3],["Train station",1],["Flight path",2],["Traffic light",3],["Small airplane",0],["Shipping port",1]]
+.forEach(([t,a],i) => add("q-sort","2",{id:"s"+i,ask:t,o:BINS,a,chip:true,noShuffle:true,
+  why:[t+" carries the people or goods.",t+" is a place where trips start, stop, load, or unload.",t+" is a path vehicles travel along.",t+" helps keep vehicles coordinated and safe."][a]}));
+
+add("q-design","3",{id:"d1",ask:"Why is a school bus shaped like a long box?",
+  o:["To maximize passenger capacity","To go faster on the highway","To use less fuel","So it is easier to park"],a:0,
+  why:"A boxy shape fits the most rows of seats, so it carries the most students."});
+add("q-design","3",{id:"d2",ask:"Why are cargo ships so huge and wide?",
+  o:["To maximize cargo capacity","So they can turn quickly","To travel in shallow rivers","To go faster than airplanes"],a:0,
+  why:"A wide, flat ship stacks thousands of containers, moving lots of goods in one trip."});
+add("q-design","3",{id:"d3",ask:"A company must ship 40,000 boxes of sneakers across the ocean as cheaply as possible. Speed doesn't matter. Which vehicle design fits best?",
+  o:["A huge, wide container ship","A small, fast jet","A sailboat","A fleet of delivery vans"],a:0,
+  why:"Huge cargo capacity per trip makes the ship the cheapest choice. Vans can't cross oceans, and a jet would carry far less and cost more."});
+add("q-design","3",{id:"d4",ask:"Race cars are low, narrow, and pointed. What is that shape designed to maximize?",
+  o:["Speed, by cutting through the air","Passenger capacity","Cargo capacity","Comfort on bumpy roads"],a:0,
+  why:"Different jobs need different designs. A race car gives up space to slice through air and go fast."});
+
+const VEH = [
+  {k:"car",name:"Car",parts:[["Chassis and body frame",0],["Gas engine or electric motor",1],["GPS and maps app",2],["Springs, shocks, and tires",3],["Steering wheel, brakes, and gas pedal",4]]},
+  {k:"boat",name:"Sailboat",parts:[["Fiberglass hull and mast",0],["Sail catching the wind",1],["Compass and nautical charts",2],["Water pushing up on the hull (buoyancy)",3],["Tiller that moves the rudder",4]]},
+  {k:"plane",name:"Small airplane",parts:[["Fuselage (the body)",0],["Engine spinning the propeller",1],["Autopilot and radio navigation",2],["Wings lifting it on the air + landing gear",3],["Yoke, rudder pedals, and throttle",4]]}
+];
+const TWHY = ["is part of the frame or body: it holds everything together and protects what's inside.","creates the push that moves the vehicle forward.","helps decide where to go: direction and route.","connects the vehicle to its environment for a smooth, stable ride.","is what the driver or pilot uses to steer, speed up, or slow down."];
+VEH.forEach(v => [0,3,1,4,2].map(j=>[...v.parts[j],j]).forEach(([t,a,i]) => add("q-tear-"+v.k,"4",{id:"t_"+v.k+i,ask:t,o:SUBS.map(s=>s[1]),a,chip:true,noShuffle:true,subs:true,veh:v.name,why:t+" "+TWHY[a]})));
+
+[["Your GPS says, \"Turn left in 500 feet.\"",0],["The driver turns the steering wheel.",1],["The pilot pushes the throttle forward to speed up.",1],
+ ["Autopilot keeps the plane on its flight route.",0],["A lane sensor beeps when the car drifts out of its lane.",0],["The sailor pushes the tiller to turn the boat.",1],
+ ["A sailor checks the compass to find north.",0],["Cruise control holds the car at 55 mph.",1]]
+.forEach(([t,a],i) => add("q-gc","5",{id:"g"+i,ask:t,o:["Guidance","Control"],a,noShuffle:true,gc:true,
+  why:a===0?"That's guidance: it figures out where to go.":"That's control: it makes the move happen."}));
+
+[["It's a perfect day for sailing, but there's no wind. The sail hangs limp and the boat won't move.",1],
+ ["A car's shocks are worn out. Every bump in the road rattles the passengers' teeth.",3],
+ ["A delivery driver is in a new city. Their phone died and they have no map. They keep driving in circles.",2],
+ ["Mechanics find a crack in a plane's fuselage. The plane is grounded until it's fixed.",0],
+ ["You're flying down a hill on your bike and the brake cable snaps. You can't slow down!",4]]
+.forEach(([t,a],i) => add("q-fail","6",{id:"f"+i,ask:t,o:SUBS.map(s=>s[1]),a,
+  why:["The structure (frame/body) is damaged, so it's not safe to protect people.","No wind means the sail can't push the boat. That's propulsion.","Without GPS or a map, nothing is deciding the route. That's guidance.","Worn shocks can't smooth the ride. That's suspension.","Brakes let you slow down and stop. That's control."][a]}));
+
+const SECNAMES = {"1":"Boarding","2":"More than a vehicle","3":"Designed on purpose","4":"Vehicle teardown","5":"Guidance vs. control","6":"Breakdown!"};
+const W = [["w_veh","Vehicle"],["w_use","Used for / where it travels"],["w_st","Structural"],["w_pr","Propulsion"],["w_gu","Guidance"],["w_su","Suspension"],["w_co","Control"],
+  ["w_term","Terminal"],["w_lane","Travel lane"],["w_comm","Communications/controls"],["w_worst","Worst subsystem to lose"],["w_big","Why a transportation system is more than a vehicle"]];
+
+/* ---------- state + saving ---------- */
+let state = {name:"",period:"",pick:{},text:{},tab:"car"};
+let canSave = false;
+try { const k="__t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); canSave = true; } catch(e) {}
+if (canSave) { try { const s = JSON.parse(localStorage.getItem(KEY)||"null"); if (s) state = Object.assign(state,s); } catch(e) {} }
+function save(){
+  const chip = $("saveChip");
+  if (!canSave) { chip.className="saved warn"; chip.textContent="Not saving in this browser. Copy or download before you leave!"; return; }
+  try { localStorage.setItem(KEY, JSON.stringify(state)); chip.className="saved"; chip.textContent="✓ Saved on this computer"; }
+  catch(e) { canSave=false; save(); }
+}
+
+/* ---------- render questions ---------- */
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+$("q-tear").innerHTML = VEH.map(v => `<div id="q-tear-${v.k}" role="tabpanel" aria-label="${esc(v.name)}"></div>`).join("");
+const byId = {};
+Q.forEach(q => {
+  byId[q.id] = q;
+  const order = q.noShuffle ? q.o.map((_,i)=>i) : shuffle(q.o.map((_,i)=>i));
+  const div = document.createElement("div");
+  div.className = "q" + (q.chip ? " chip-q" : "") + (q.subs ? " sub-q" : "") + (q.gc ? " gc" : "");
+  div.id = "q_"+q.id;
+  div.innerHTML = `<div class="ask">${esc(q.ask)}</div><div class="opts">${order.map(i =>
+    `<button class="opt${q.subs||q.sec==="6"?" c-"+SUBS[i][0]:""}${q.gc?" c-"+(i?"co":"gu"):""}" type="button" data-q="${q.id}" data-i="${i}">${esc(q.o[i])}</button>`).join("")}</div><div class="fb" hidden></div>`;
+  $(q.box).appendChild(div);
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const id = b.dataset.q; if (state.pick[id] !== undefined) return;
+  state.pick[id] = +b.dataset.i; save(); paint(id); update();
+});
+function paint(id){
+  const q = byId[id], el = $("q_"+id), p = state.pick[id], fb = el.querySelector(".fb");
+  el.querySelectorAll(".opt").forEach(b => {
+    const i = +b.dataset.i; b.classList.remove("right","wrong"); b.disabled = p !== undefined;
+    if (p === undefined) return;
+    if (i === q.a) b.classList.add("right"); else if (i === p) b.classList.add("wrong");
+  });
+  if (p === undefined) { fb.hidden = true; return; }
+  const ok = p === q.a; fb.hidden = false; fb.className = "fb " + (ok ? "good" : "bad");
+  fb.innerHTML = `<b>${ok ? "Correct!" : "Not quite."}</b>${ok ? "" : "Answer: " + esc(q.o[q.a]) + ". "}${esc(q.why)}`;
+}
+
+/* vehicle tabs */
+function drawTabs(){
+  $("vtabs").innerHTML = VEH.map(v => {
+    const ids = Q.filter(q => q.veh===v.name), d = ids.filter(q => state.pick[q.id]!==undefined).length;
+    return `<button class="tab" role="tab" type="button" data-v="${v.k}" aria-selected="${state.tab===v.k}">${esc(v.name)} <small>${d}/${ids.length}</small></button>`;
+  }).join("");
+  VEH.forEach(v => $("q-tear-"+v.k).hidden = state.tab !== v.k);
+}
+$("vtabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if(!t) return; state.tab = t.dataset.v; save(); drawTabs(); });
+
+/* writing + live post */
+function drawPost(){
+  const t = id => (state.text[id]||"").trim();
+  const veh = t("w_veh"), nm = (state.name||"").trim().split(/\s+/)[0];
+  $("pHandle").textContent = "@" + (nm ? nm.toLowerCase().replace(/[^a-z0-9]/g,"") + "_reviews" : "ride_reviews");
+  $("pTitle").textContent = veh ? "Ride Review: the " + veh : "Pick a vehicle to start your review";
+  const lines = [];
+  if (t("w_use")) lines.push(`<p>${esc(t("w_use"))}</p>`);
+  SUBS.forEach(([k,n]) => { if (t("w_"+k)) lines.push(`<p><b class="c-${k}" style="color:var(--c)">${n}:</b> ${esc(t("w_"+k))}</p>`); });
+  const sys = [["w_term","Terminal"],["w_lane","Travel lane"],["w_comm","Controls"]].filter(([id])=>t(id));
+  if (sys.length) lines.push(`<p>🛣️ ${sys.map(([id,n]) => `<b>${n}:</b> ${esc(t(id))}`).join(" · ")}</p>`);
+  if (veh) lines.push(`<p class="tag">#TransportationSystems #${esc(veh.replace(/\s+/g,""))}Review #Subsystems</p>`);
+  $("pBody").innerHTML = lines.length ? lines.join("") : `<p class="empty">Your subsystem breakdown will show up here as you type.</p>`;
+}
+
+/* ---------- score ---------- */
+function update(){
+  const done = Q.filter(q => state.pick[q.id]!==undefined), right = done.filter(q => state.pick[q.id]===q.a);
+  $("tDone").textContent = done.length; $("tTotal").textContent = Q.length; $("tRight").textContent = right.length;
+  $("tFill").style.width = (100*done.length/Q.length) + "%";
+  $("rScore").textContent = right.length; $("rTotal").textContent = Q.length;
+  const wDone = W.filter(([id]) => (state.text[id]||"").trim()).length;
+  $("tally").innerHTML = Object.keys(SECNAMES).map(s => {
+    const qs = Q.filter(q=>q.sec===s), r = qs.filter(q=>state.pick[q.id]===q.a).length, d = qs.filter(q=>state.pick[q.id]!==undefined).length;
+    $("s"+s).classList.toggle("done", d===qs.length);
+    return `<div><b>${s}. ${SECNAMES[s]}</b><br>${r}/${qs.length} correct${d<qs.length?" · "+(qs.length-d)+" left":""}</div>`;
+  }).join("") + `<div><b>7. Ride review</b><br>${wDone}/${W.length} answered</div>`;
+  $("s7").classList.toggle("done", wDone===W.length);
+  const all = done.length===Q.length && wDone===W.length;
+  $("rTitle").textContent = all ? "End of the line: you made it! 🎉" : "End of the line: your results";
+  drawTabs();
+}
+
+/* ---------- copy / download / print ---------- */
+function buildText(){
+  const L = ["NEXT STOP: TRANSPORTATION SYSTEMS (7.MS-ETS3-3)","Name: "+(state.name||"(blank)")+"   Period: "+(state.period||"(blank)"),
+    "Score: "+$("rScore").textContent+" / "+Q.length+" correct","Date: "+new Date().toLocaleString(),""];
+  Object.keys(SECNAMES).forEach(s => {
+    const qs = Q.filter(q=>q.sec===s);
+    L.push(s+". "+SECNAMES[s].toUpperCase()+"  ("+qs.filter(q=>state.pick[q.id]===q.a).length+"/"+qs.length+")");
+    qs.forEach(q => { const p = state.pick[q.id];
+      L.push("  "+(p===undefined?"–":p===q.a?"✓":"✗")+" "+(q.veh?q.veh+": ":"")+q.ask+" → "+(p===undefined?"(not answered)":q.o[p])); });
+    L.push("");
+  });
+  L.push("7. RIDE REVIEW");
+  W.forEach(([id,lab]) => L.push("  "+lab+": "+((state.text[id]||"").trim()||"(blank)")));
+  return L.join("\n");
+}
+const status = m => $("status").textContent = m;
+function showBox(text, msg){ const b=$("copyBox"); b.value=text; b.hidden=false; b.focus(); b.select(); status(msg); }
+function legacyCopy(text){
+  const b=$("copyBox"); b.value=text; b.hidden=false; b.focus(); b.select();
+  let ok=false; try { ok=document.execCommand("copy"); } catch(e) {}
+  if (ok) status("Copied! Paste it into your assignment (Ctrl+V).");
+  else status("Your answers are in the box below. Press Ctrl+A, then Ctrl+C to copy.");
+}
+$("copyBtn").addEventListener("click", () => {
+  const text = buildText();
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => { $("copyBox").hidden=true; status("Copied! Paste it into your assignment (Ctrl+V)."); }, () => legacyCopy(text));
+    } else legacyCopy(text);
+  } catch(e) { legacyCopy(text); }
+});
+$("dlBtn").addEventListener("click", () => {
+  const text = buildText();
+  try {
+    const a = document.createElement("a"), nm = (state.name||"my").replace(/[^a-z0-9]+/gi,"_");
+    a.href = URL.createObjectURL(new Blob([text],{type:"text/plain"}));
+    a.download = "Transportation_Systems_"+nm+".txt"; document.body.appendChild(a); a.click(); a.remove();
+    status("Download started. Check your Downloads folder, then attach it in Classroom.");
+    setTimeout(() => { if (!$("copyBox").hidden) return; showBox(text, "If no file appeared, your answers are in the box below. Copy them with Ctrl+A, Ctrl+C."); }, 1500);
+  } catch(e) { showBox(text, "Download is blocked here. Copy your answers from the box below with Ctrl+A, Ctrl+C."); }
+});
+$("printBtn").addEventListener("click", () => {
+  try { window.print(); } catch(e) { status("Printing is blocked here. Press Ctrl+P instead."); }
+});
+$("resetBtn").addEventListener("click", () => { $("confirm").hidden=false; $("yesReset").focus(); });
+$("noReset").addEventListener("click", () => $("confirm").hidden=true);
+$("yesReset").addEventListener("click", () => { try{localStorage.removeItem(KEY);}catch(e){} state={name:"",period:"",pick:{},text:{},tab:"car"}; location.reload(); });
+
+/* ---------- wire up ---------- */
+const nI=$("stuName"), pI=$("stuPeriod");
+nI.value=state.name; pI.value=state.period;
+nI.addEventListener("input",()=>{state.name=nI.value;save();drawPost();});
+pI.addEventListener("input",()=>{state.period=pI.value;save();});
+document.querySelectorAll("[data-w]").forEach(f => {
+  f.value = state.text[f.id]||"";
+  f.addEventListener(f.tagName==="SELECT"?"change":"input", () => { state.text[f.id]=f.value; save(); drawPost(); update(); });
+});
+window.addEventListener("beforeunload", save);
+Q.forEach(q => paint(q.id));
+drawPost(); update(); save();
+}
+</script>
+</body>
+</html>
